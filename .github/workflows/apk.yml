@@ -43,6 +43,14 @@ jobs:
         with:
           fetch-depth: 0   # all of the history and its tags: the app's version (scripts/build-apk.sh)
 
+      # Uploading an extracted ZIP can drop the executable bit (100755 -> 100644).
+      - name: Restore build script permissions
+        shell: bash
+        run: |
+          set -eu
+          chmod u+x scripts/*.sh scripts/*.py gpu/patches/reims-vgpu/prepare.sh tools/fwprep/with-apfs.sh
+          test -x scripts/gpu-sources.sh
+
       - name: Toolchains
         run: |
           echo "ANDROID_NDK=$ANDROID_HOME/ndk/29.0.14206865" >> "$GITHUB_ENV"
@@ -104,18 +112,25 @@ jobs:
           IDX=work/src/reims-vgpu/.git/index
           WAS=$(git -C work/src/reims-vgpu rev-parse -q --verify HEAD 2>/dev/null || true)
           if [ -f $IDX ]; then touch -r $IDX "$RUNNER_TEMP/index-time"; fi
-          if scripts/gpu-sources.sh; then
+          if bash scripts/gpu-sources.sh; then
             if [ -f "$RUNNER_TEMP/index-time" ] && [ "$(git -C work/src/reims-vgpu rev-parse HEAD)" = "$WAS" ]; then
               touch -r "$RUNNER_TEMP/index-time" $IDX
             fi
           else
+            echo "::warning::GPU source preparation failed. Retrying once; see the first error above."
             for d in work/src/reims-vgpu work/src/metal2vulkan; do
-              git -C $d status --short | head -20
-              git -C $d log --oneline -30 | cat || true
+              [ -d "$d" ] || continue
+              if [ -d "$d/.git" ]; then
+                git -C "$d" status --short | head -20 || true
+                git -C "$d" log --oneline -30 || true
+              fi
+              find "$d" -mindepth 1 -maxdepth 1 ! -name target -exec rm -rf {} +
             done
-            find work/src/reims-vgpu work/src/metal2vulkan -mindepth 1 -maxdepth 1 ! -name target -exec rm -rf {} +
-            scripts/gpu-sources.sh
+            bash scripts/gpu-sources.sh || { echo "::error::GPU source preparation failed twice"; exit 1; }
           fi
+          for d in work/src/reims-vgpu work/src/metal2vulkan; do
+            [ -d "$d" ] || { echo "::error::Missing GPU source directory: $d"; exit 1; }
+          done
           cd work/src/reims-vgpu
           rustup toolchain install   # the one its rust-toolchain.toml names
           rustup target add aarch64-linux-android
