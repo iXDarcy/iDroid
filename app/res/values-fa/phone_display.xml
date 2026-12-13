@@ -1,0 +1,22 @@
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="phone_display">نمایشگر</string>
+    <string name="display_next_boot">تغییرات پس از راه‌اندازی مجدد آیفون اعمال می‌شوند.</string>
+    <string name="phone_zoom">اندازهٔ رابط کاربری</string>
+    <string name="phone_quality">کیفیت رندر</string>
+    <string name="phone_points">عرض %1$d پوینت · عدد کمتر یعنی رابط بزرگ‌تر</string>
+    <string name="phone_next_boot">ذخیره شد. در تنظیمات اندروید، iDroid را توقف اجباری کنید و دوباره باز کنید.</string>
+    <string name="phone_renderer">لیکوئید گلس و برنامه‌ها</string>
+    <string-array name="phone_render_modes">
+        <item>خودکار · بلور متعادل</item>
+        <item>Liquid Glass · ترکیب تصویر با GPU (آزمایشی)</item>
+        <item>Apps GPU · ترکیب تصویر با CPU (آزمایشی)</item>
+        <item>فقط CPU · بدون Metal</item>
+    </string-array>
+    <string name="gpu_phone_apps">شتاب گرافیکی فقط برای برنامه‌ها فعال است. برخی برنامه‌های Metal ممکن است اجرا نشوند.</string>
+    <string name="gpu_cpu_selected">رندر با پردازنده در تنظیمات نمایشگر انتخاب شده است.</string>
+    <string name="apps_gpu_short">Apps GPU + CPU</string>
+    <string name="vulkan_title">درایور سیستمی Vulkan</string>
+    <string name="vulkan_mali">Mali · فقط درایور اندروید. برای بررسی قابلیت‌ها لمس کنید.</string>
+    <string name="vulkan_detail">نمایش مشخصات گرافیک و درایور اندروید</string>
+</resources>

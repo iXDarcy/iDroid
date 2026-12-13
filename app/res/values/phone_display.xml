@@ -1,0 +1,22 @@
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="phone_display">Display</string>
+    <string name="display_next_boot">Applies at the next iPhone boot.</string>
+    <string name="phone_zoom">Interface size</string>
+    <string name="phone_quality">Rendering quality</string>
+    <string name="phone_points">%1$d pt wide · fewer points enlarge the interface</string>
+    <string name="phone_next_boot">Saved. Force stop iDroid in Android app settings and reopen it to apply.</string>
+    <string name="phone_renderer">Liquid Glass &amp; apps</string>
+    <string-array name="phone_render_modes">
+        <item>Auto · balanced blur</item>
+        <item>Liquid Glass · GPU compositor (experimental)</item>
+        <item>Apps GPU · CPU compositor (experimental)</item>
+        <item>CPU only · no Metal</item>
+    </string-array>
+    <string name="gpu_phone_apps">GPU available for apps only. Some Metal apps may still be unsupported.</string>
+    <string name="gpu_cpu_selected">CPU rendering selected in Display settings.</string>
+    <string name="apps_gpu_short">Apps GPU + CPU</string>
+    <string name="vulkan_title">System Vulkan driver</string>
+    <string name="vulkan_mali">Mali · Android driver only. Tap to check capabilities.</string>
+    <string name="vulkan_detail">View Android GPU and driver capabilities</string>
+</resources>
